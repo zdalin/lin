@@ -1,0 +1,49 @@
+<view class="container stats-page">
+  <view class="month-card card">
+    <picker mode="date" fields="month" value="{{monthKey}}" end="{{currentMonth}}" bindchange="onMonthChange">
+      <view class="between month-picker">
+        <view>
+          <view class="muted">统计月份</view>
+          <view class="month-title">{{monthKey}}</view>
+        </view>
+        <view class="change-month">切换</view>
+      </view>
+    </picker>
+  </view>
+
+  <view class="overview card">
+    <view class="overview-item">
+      <view class="muted">支出</view>
+      <view class="overview-value amount-expense">¥{{summary.expense}}</view>
+    </view>
+    <view class="overview-divider"></view>
+    <view class="overview-item">
+      <view class="muted">收入</view>
+      <view class="overview-value amount-income">¥{{summary.income}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">支出结构</view>
+  <view class="card rank-card" wx:if="{{categoryStats.length}}">
+    <view class="rank-row" wx:for="{{categoryStats}}" wx:key="name">
+      <view class="rank-icon" style="background: {{item.bgColor}}; color: {{item.color}};">{{item.icon}}</view>
+      <view class="rank-main">
+        <view class="between">
+          <text class="rank-name">{{item.name}}</text>
+          <text class="rank-amount">¥{{item.amount}}</text>
+        </view>
+        <view class="rank-track">
+          <view class="rank-progress" style="width: {{item.percent}}%; background: {{item.color}};"></view>
+        </view>
+      </view>
+      <view class="rank-percent">{{item.percent}}%</view>
+    </view>
+  </view>
+  <view wx:else class="card empty-state">本月还没有支出记录</view>
+
+  <view class="section-title">健康提示</view>
+  <view class="tips card">
+    <view class="tip-title">{{tipTitle}}</view>
+    <view class="tip-content">{{tipContent}}</view>
+  </view>
+</view>
