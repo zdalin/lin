@@ -1,0 +1,37 @@
+<view class="container record-page">
+  <view class="type-switch card">
+    <view class="type-option {{type === 'expense' ? 'active expense' : ''}}" data-type="expense" bindtap="switchType">支出</view>
+    <view class="type-option {{type === 'income' ? 'active income' : ''}}" data-type="income" bindtap="switchType">收入</view>
+  </view>
+
+  <view class="amount-card card">
+    <view class="muted">金额</view>
+    <view class="amount-input-row">
+      <text>¥</text>
+      <input class="amount-input" type="digit" value="{{amount}}" placeholder="0.00" focus maxlength="10" bindinput="onAmountInput" />
+    </view>
+  </view>
+
+  <view class="section-label">选择分类</view>
+  <view class="category-grid card">
+    <view class="category-item {{category === item.name ? 'selected' : ''}}" wx:for="{{categories}}" wx:key="name" data-name="{{item.name}}" bindtap="selectCategory">
+      <view class="category-dot" style="background: {{item.bgColor}}; color: {{item.color}};">{{item.icon}}</view>
+      <view>{{item.name}}</view>
+    </view>
+  </view>
+
+  <view class="form-card card">
+    <view class="form-row">
+      <text class="form-label">日期</text>
+      <picker mode="date" value="{{date}}" end="{{today}}" bindchange="onDateChange">
+        <view class="picker-value">{{date}}</view>
+      </picker>
+    </view>
+    <view class="form-row note-row">
+      <text class="form-label">备注</text>
+      <input class="note-input" value="{{note}}" placeholder="例如：早餐、工资、房租" maxlength="30" bindinput="onNoteInput" />
+    </view>
+  </view>
+
+  <button class="primary-button save-button" bindtap="saveRecord">保存账单</button>
+</view>

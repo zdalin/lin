@@ -1,0 +1,134 @@
+.hero {
+  padding: 34rpx;
+  color: #ffffff;
+  background: radial-gradient(circle at 16% 0%, rgba(255, 255, 255, 0.34), transparent 34%), linear-gradient(135deg, #0f172a 0%, #166534 100%);
+}
+
+.eyebrow {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 24rpx;
+}
+
+.hero-title {
+  margin-top: 10rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.hero-badge {
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 24rpx;
+}
+
+.balance {
+  margin-top: 32rpx;
+  color: #ffffff;
+  font-size: 72rpx;
+  font-weight: 800;
+  letter-spacing: -2rpx;
+}
+
+.summary-grid {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 32rpx;
+}
+
+.summary-item {
+  flex: 1;
+  padding: 22rpx 18rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.summary-label {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 22rpx;
+}
+
+.summary-value {
+  margin-top: 8rpx;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.budget-track {
+  height: 14rpx;
+  margin-top: 28rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.budget-progress {
+  height: 100%;
+  border-radius: inherit;
+  background: #bbf7d0;
+}
+
+.quick-actions {
+  margin: 28rpx 0 34rpx;
+}
+
+.action-button {
+  margin: 0;
+}
+
+.section-title {
+  margin-bottom: 18rpx;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.date-card {
+  margin-bottom: 22rpx;
+  padding: 26rpx;
+}
+
+.date-header {
+  padding-bottom: 18rpx;
+  border-bottom: 2rpx solid #f1f5f9;
+}
+
+.date-text {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.record-row {
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx 0 0;
+}
+
+.category-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 24rpx;
+  text-align: center;
+  line-height: 72rpx;
+  font-size: 34rpx;
+}
+
+.record-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-category,
+.record-amount {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.record-note {
+  margin-top: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 24rpx;
+}

@@ -1,0 +1,34 @@
+<view class="container settings-page">
+  <view class="profile card">
+    <view class="avatar">清</view>
+    <view>
+      <view class="nickname">{{profile.nickname}}</view>
+      <view class="muted">本地私密记账 · 数据仅保存在手机</view>
+    </view>
+  </view>
+
+  <view class="card setting-card">
+    <view class="setting-row">
+      <view>
+        <view class="setting-title">月度预算</view>
+        <view class="muted">用于首页预算进度和统计提醒</view>
+      </view>
+      <input class="budget-input" type="digit" value="{{budget}}" bindinput="onBudgetInput" bindblur="saveBudget" />
+    </view>
+  </view>
+
+  <view class="card setting-card">
+    <view class="setting-row">
+      <view>
+        <view class="setting-title">数据管理</view>
+        <view class="muted">清空后无法恢复，请谨慎操作</view>
+      </view>
+      <button class="danger-button" bindtap="confirmClear">清空</button>
+    </view>
+  </view>
+
+  <view class="about card">
+    <view class="setting-title">关于清账本</view>
+    <view class="about-text">轻量、快速、隐私优先的微信小程序记账工具，适合个人日常收支记录、预算追踪和月度复盘。</view>
+  </view>
+</view>

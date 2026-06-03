@@ -1,0 +1,111 @@
+.month-card {
+  padding: 30rpx;
+}
+
+.month-title {
+  margin-top: 8rpx;
+  font-size: 42rpx;
+  font-weight: 800;
+}
+
+.change-month {
+  padding: 12rpx 22rpx;
+  border-radius: 999rpx;
+  color: #16a34a;
+  background: #dcfce7;
+  font-weight: 700;
+}
+
+.overview {
+  display: flex;
+  margin-top: 24rpx;
+  padding: 30rpx;
+}
+
+.overview-item {
+  flex: 1;
+  text-align: center;
+}
+
+.overview-divider {
+  width: 2rpx;
+  background: #e2e8f0;
+}
+
+.overview-value {
+  margin-top: 12rpx;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.section-title {
+  margin: 34rpx 0 18rpx;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.rank-card {
+  padding: 10rpx 26rpx 26rpx;
+}
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding-top: 26rpx;
+}
+
+.rank-icon {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 24rpx;
+  text-align: center;
+  line-height: 70rpx;
+  font-size: 34rpx;
+}
+
+.rank-main {
+  flex: 1;
+}
+
+.rank-name,
+.rank-amount {
+  font-weight: 700;
+}
+
+.rank-track {
+  height: 12rpx;
+  margin-top: 14rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: #f1f5f9;
+}
+
+.rank-progress {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.rank-percent {
+  width: 72rpx;
+  color: #64748b;
+  text-align: right;
+  font-size: 24rpx;
+}
+
+.tips {
+  padding: 30rpx;
+  background: linear-gradient(135deg, #ecfdf5, #ffffff);
+}
+
+.tip-title {
+  color: #166534;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.tip-content {
+  margin-top: 12rpx;
+  color: #475569;
+  line-height: 1.7;
+}
