@@ -4,5 +4,3 @@
 *.xml text eol=lf
 Makefile text eol=lf
 
-# JAR files are ZIP archives and must remain binary artifacts.
-*.jar binary

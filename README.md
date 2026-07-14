@@ -1,6 +1,6 @@
-# Swagger Exposure Demo Jar
+# Swagger Closure Verification Demo Jar
 
-This project builds a self-contained Java HTTP service jar that reproduces the Swagger production exposure paths described in the vulnerability report.
+This project builds a self-contained Java HTTP service jar that verifies Swagger production exposure paths are closed by returning `404 Not Found` for those paths.
 
 ## Requirements
 
@@ -22,11 +22,11 @@ If Maven plugin dependencies are available in your environment, `mvn clean packa
 java -jar target/swagger-exposure-demo-1.0.0.jar --server.port=8080
 ```
 
-The service also accepts the `PORT` environment variable. If neither option is provided, it listens on port `8080`.
+By default the service binds to `127.0.0.1` and listens on port `8080`, so startup logs show a usable local URL such as `http://127.0.0.1:8080` instead of `http://0.0.0.0:8080`. The service also accepts the `PORT` environment variable and `--server.host=` argument. Use `--server.host=0.0.0.0` only when you intentionally need remote machines to connect to this demo service.
 
-## Reproduction URLs
+## Verification URLs
 
-After startup, the following paths intentionally return `200 OK` so scanners can reproduce the exposure finding in a controlled environment:
+After startup, the following Swagger paths intentionally return `404 Not Found` so you can verify the exposure has been closed:
 
 - `http://localhost:8080/swagger-ui.html`
 - `http://localhost:8080/swagger-ui/`
@@ -34,4 +34,4 @@ After startup, the following paths intentionally return `200 OK` so scanners can
 - `http://localhost:8080/v3/api-docs`
 - `http://localhost:8080/swagger-resources`
 
-All other unknown paths return `404 Not Found`.
+The health endpoints `/` and `/health` return `200 OK`; Swagger paths and all other unknown paths return `404 Not Found`.
