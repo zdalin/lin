@@ -7,8 +7,8 @@ BUILD_DIR := target/classes
 
 package:
 	mkdir -p $(BUILD_DIR)
-	javac --release 17 -encoding UTF-8 -d $(BUILD_DIR) $(SRC_DIR)/com/example/security/SwaggerExposureDemoApplication.java
-	jar --create --file target/$(JAR_NAME) --main-class $(MAIN_CLASS) -C $(BUILD_DIR) .
+	javac -source 1.8 -target 1.8 -encoding UTF-8 -d $(BUILD_DIR) $(SRC_DIR)/com/example/security/SwaggerExposureDemoApplication.java
+	jar cfe target/$(JAR_NAME) $(MAIN_CLASS) -C $(BUILD_DIR) .
 
 run: package
 	java -jar target/$(JAR_NAME)

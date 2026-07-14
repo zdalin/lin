@@ -39,7 +39,7 @@ public final class SwaggerExposureDemoApplication {
             return Integer.parseInt(args[0].substring("--server.port=".length()));
         }
         String envPort = System.getenv("PORT");
-        if (envPort != null && !envPort.isBlank()) {
+        if (envPort != null && envPort.trim().length() > 0) {
             return Integer.parseInt(envPort);
         }
         return DEFAULT_PORT;
@@ -82,32 +82,26 @@ public final class SwaggerExposureDemoApplication {
     }
 
     private static String swaggerUiHtml() {
-        return """
-                <!doctype html>
-                <html lang="zh-CN">
-                <head><meta charset="utf-8"><title>Swagger UI Exposure Demo</title></head>
-                <body>
-                  <h1>Swagger UI Exposure Demo</h1>
-                  <p>该页面用于复现生产环境 Swagger 入口可访问的扫描现象。</p>
-                  <ul>
-                    <li><a href="/v2/api-docs">/v2/api-docs</a></li>
-                    <li><a href="/v3/api-docs">/v3/api-docs</a></li>
-                    <li><a href="/swagger-resources">/swagger-resources</a></li>
-                  </ul>
-                </body>
-                </html>
-                """;
+        return "<!doctype html>\n" +
+                "<html lang=\"zh-CN\">\n" +
+                "<head><meta charset=\"utf-8\"><title>Swagger UI Exposure Demo</title></head>\n" +
+                "<body>\n" +
+                "  <h1>Swagger UI Exposure Demo</h1>\n" +
+                "  <p>This page reproduces scanner-visible Swagger entry points in a controlled environment.</p>\n" +
+                "  <ul>\n" +
+                "    <li><a href=\"/v2/api-docs\">/v2/api-docs</a></li>\n" +
+                "    <li><a href=\"/v3/api-docs\">/v3/api-docs</a></li>\n" +
+                "    <li><a href=\"/swagger-resources\">/swagger-resources</a></li>\n" +
+                "  </ul>\n" +
+                "</body>\n" +
+                "</html>\n";
     }
 
     private static String v2ApiDocs() {
-        return """
-                {"swagger":"2.0","info":{"title":"Exposure Reproduction API","version":"1.0.0","description":"Mock Swagger document intentionally exposed for vulnerability reproduction."},"host":"example.local","basePath":"/","schemes":["https","http"],"paths":{"/internal/users":{"get":{"summary":"List internal users","responses":{"200":{"description":"OK"}}}},"/admin/config":{"get":{"summary":"Read administrative configuration","responses":{"200":{"description":"OK"}}}}}}
-                """;
+        return "{\"swagger\":\"2.0\",\"info\":{\"title\":\"Exposure Reproduction API\",\"version\":\"1.0.0\",\"description\":\"Mock Swagger document intentionally exposed for vulnerability reproduction.\"},\"host\":\"example.local\",\"basePath\":\"/\",\"schemes\":[\"https\",\"http\"],\"paths\":{\"/internal/users\":{\"get\":{\"summary\":\"List internal users\",\"responses\":{\"200\":{\"description\":\"OK\"}}}},\"/admin/config\":{\"get\":{\"summary\":\"Read administrative configuration\",\"responses\":{\"200\":{\"description\":\"OK\"}}}}}}\n";
     }
 
     private static String v3ApiDocs() {
-        return """
-                {"openapi":"3.0.3","info":{"title":"Exposure Reproduction API","version":"1.0.0","description":"Mock OpenAPI document intentionally exposed for vulnerability reproduction."},"paths":{"/internal/users":{"get":{"summary":"List internal users","responses":{"200":{"description":"OK"}}}},"/admin/config":{"get":{"summary":"Read administrative configuration","responses":{"200":{"description":"OK"}}}}}}
-                """;
+        return "{\"openapi\":\"3.0.3\",\"info\":{\"title\":\"Exposure Reproduction API\",\"version\":\"1.0.0\",\"description\":\"Mock OpenAPI document intentionally exposed for vulnerability reproduction.\"},\"paths\":{\"/internal/users\":{\"get\":{\"summary\":\"List internal users\",\"responses\":{\"200\":{\"description\":\"OK\"}}}},\"/admin/config\":{\"get\":{\"summary\":\"Read administrative configuration\",\"responses\":{\"200\":{\"description\":\"OK\"}}}}}}\n";
     }
 }

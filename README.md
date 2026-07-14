@@ -2,13 +2,19 @@
 
 This project builds a self-contained Java HTTP service jar that reproduces the Swagger production exposure paths described in the vulnerability report.
 
+## Requirements
+
+- Java 8 is supported. The project avoids Java 9+ language features and APIs so it can run on servers with `java version "1.8.0_25"`.
+
 ## Build
 
 ```bash
 make package
 ```
 
-If Maven plugin dependencies are available in your environment, `mvn clean package` can also be used.
+This creates `target/swagger-exposure-demo-1.0.0.jar` locally. The generated `target/` directory is intentionally ignored and the jar is not committed, so pushes contain only text source/build files and do not violate binary-file repository policies.
+
+If Maven plugin dependencies are available in your environment, `mvn clean package` can also be used. Both build paths compile with Java 8 source/target compatibility.
 
 ## Run
 
